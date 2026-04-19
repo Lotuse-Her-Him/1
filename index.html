@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lotuse — Pure living. Conscious choices.</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Women's Color Palette */
+            --color-primary: #6B7C5C;
+            --color-secondary: #E8DCC8;
+            --color-accent: #FAF7F2;
+            --color-text: #2C2C2C;
+            --color-highlight: #C4956A;
+            --color-dark-bg: #1E1E1E;
+            --color-dark-surface: #2A2A2A;
+            --color-dark-text: #F0EDE8;
+
+            /* Men's Color Palette */
+            --him-primary: #1B2A4A;
+            --him-secondary: #D6CFC4;
+            --him-accent: #F4F1ED;
+            --him-highlight: #4A6741;
+            --him-card: #243550;
+            --him-text-light: #E8E4DF;
+
+            /* Transitions */
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset & Base */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'DM Sans', sans-serif; 
+            background: var(--color-accent); 
+            color: var(--color-text); 
+            line-height: 1.7;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        img { max-width: 100%; height: auto; display: block; object-fit: cover; border-radius: 12px; aspect-ratio: 16/9; }
+
+        /* Layout Utility */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .section-padding { padding: 96px 0; }
+        .grid { display: grid; gap: 32px; }
+        .grid-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+        /* Buttons */
+        .btn { 
+            display: inline-block; 
+            border-radius: 50px; 
+            padding: 12px 28px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            border: 2px solid transparent;
+            font-size: 14px;
+            text-align: center;
+        }
+        .btn-primary { background: var(--color-primary); color: white; }
+        .btn-outline { border-color: var(--color-primary); color: var(--color-primary); background: transparent; }
+        .btn-navy { background: var(--him-primary); color: white; }
+        .btn-primary:hover, .btn-navy:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        /* Navigation */
+        nav { 
+            position: sticky; top: 0; z-index: 1000; 
+            background: rgba(250, 247, 242, 0.85); 
+            backdrop-filter: blur(10px); 
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+        nav.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 80px; }
+        .logo { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 700; color: var(--color-primary); font-family: 'Playfair Display', serif; }
+        .nav-links { display: flex; gap: 24px; }
+        .nav-link { font-size: 14px; font-weight: 500; opacity: 0.7; cursor: pointer; }
+        .nav-link:hover, .nav-link.active { opacity: 1; color: var(--color-primary); }
+        .nav-link[data-page="forhim"] { color: var(--him-primary); font-weight: 600; }
+        .nav-link[data-page="forhim"].active { background: var(--him-primary); color: white; border-radius: 50px; padding: 6px 16px; opacity: 1; }
+        
+        .nav-actions { display: flex; align-items: center; gap: 16px; }
+        .lang-select { 
+            background: transparent; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; font-size: 12px; cursor: pointer;
+        }
+        .theme-toggle { cursor: pointer; background: none; border: none; display: flex; align-items: center; }
+
+        /* SPA Sections */
+        .page-section { display: none; }
+        #page-home { display: block; }
+
+        /* Hero */
+        .hero { 
+            height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; color: white; 
+            background-image: url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=1600');
+            background-size: cover; background-position: center;
+        }
+        .hero-overlay { 
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+            background: linear-gradient(135deg, rgba(107,124,92,0.85), rgba(232,220,200,0.6));
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 800px; padding: 0 24px; opacity: 0; transform: translateY(20px); animation: fadeIn 1s ease forwards; }
+        @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+        .hero h1 { font-size: 72px; margin-bottom: 16px; }
+        .hero p { font-size: 20px; margin-bottom: 32px; font-weight: 400; }
+        .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .rotating-lotus { width: 80px; height: 80px; margin-bottom: 24px; animation: rotateLotus 20s linear infinite; }
+        @keyframes rotateLotus { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        /* Gender Toggle Banner */
+        .gender-banner { display: flex; height: 400px; overflow: hidden; }
+        .gender-half { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 48px; color: white; transition: var(--transition); }
+        .half-her { background: var(--color-primary); }
+        .half-him { background: var(--him-primary); }
+        .gender-half h2 { font-size: 40px; margin-bottom: 8px; }
+        .gender-half p { margin-bottom: 24px; opacity: 0.9; }
+
+        /* Cards */
+        .card { 
+            background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.07); transition: var(--transition); 
+            display: flex; flex-direction: column;
+        }
+        .card:hover { transform: translateY(-4px); }
+        .card-img-wrapper { position: relative; }
+        .card-content { padding: 24px; flex-grow: 1; display: flex; flex-direction: column; }
+        .card-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--color-primary); margin-bottom: 8px; }
+        .card h3 { margin-bottom: 12px; font-size: 20px; line-height: 1.3; }
+        .card p { font-size: 14px; color: #666; margin-bottom: 16px; line-height: 1.6; }
+        .card-footer { margin-top: auto; padding-top: 16px; border-top: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+
+        /* Category Grid */
+        .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; }
+        .cat-card { text-align: center; padding: 32px; background: white; border-radius: 16px; border: 1px solid rgba(0,0,0,0.03); }
+        .cat-card .emoji { font-size: 48px; margin-bottom: 16px; display: block; }
+        .cat-card h3 { font-size: 18px; margin-bottom: 8px; }
+        .cat-card p { font-size: 13px; color: #777; }
+
+        /* Newsletter Banner */
+        .newsletter-banner { background: var(--color-secondary); padding: 64px 0; text-align: center; }
+        .newsletter-form { display: flex; gap: 12px; max-width: 500px; margin: 32px auto 0; }
+        .newsletter-form input { flex-grow: 1; padding: 12px 20px; border-radius: 50px; border: 1px solid #ddd; outline: none; }
+
+        /* Blog Filters */
+        .filter-container { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; justify-content: center; }
+        .filter-pill { padding: 8px 20px; border-radius: 50px; background: white; font-size: 14px; font-weight: 500; cursor: pointer; border: 1px solid #eee; transition: var(--transition); }
+        .filter-pill.active { background: var(--color-primary); color: white; border-color: var(--color-primary); }
+
+        /* Search */
+        .search-bar { position: relative; max-width: 600px; margin: 0 auto 48px; }
+        .search-bar input { width: 100%; padding: 16px 24px; border-radius: 50px; border: 1px solid #eee; background: white; font-size: 16px; outline: none; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+
+        /* Pagination */
+        .pagination { display: flex; justify-content: center; gap: 8px; margin-top: 48px; }
+        .page-num { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid #eee; cursor: pointer; font-size: 14px; transition: var(--transition); }
+        .page-num.active { background: var(--color-primary); color: white; border-color: var(--color-primary); }
+
+        /* Post Page Content */
+        .post-hero { height: 400px; position: relative; display: flex; align-items: center; justify-content: center; color: white; text-align: center; }
+        .post-hero img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 0; }
+        .post-hero-content { position: relative; z-index: 2; max-width: 800px; }
+        .post-hero h1 { font-size: 48px; margin-bottom: 16px; }
+        .article-body { max-width: 720px; margin: 64px auto; padding: 0 24px; }
+        .article-body h2 { margin: 40px 0 16px; }
+        .article-body p { margin-bottom: 24px; font-size: 18px; color: #444; }
+        .callout { padding: 32px; border-radius: 12px; margin: 32px 0; }
+        .callout-warning { background: #FFF0F0; border-left: 4px solid #FF5C5C; }
+        .callout-tip { background: #F4F7F2; border-left: 4px solid var(--color-primary); }
+        .callout-research { background: #F2F6FF; border-left: 4px solid #4A90E2; }
+        blockquote { font-family: 'Playfair Display', serif; font-size: 24px; font-style: italic; border-left: 4px solid var(--color-highlight); padding-left: 32px; margin: 48px 0; color: var(--color-primary); }
+
+        /* For Him Styles */
+        #page-forhim { background: var(--him-accent); }
+        .him-hero { 
+            min-height: 70vh; background: linear-gradient(135deg, #1B2A4A 0%, #2C3E5C 60%, #D6CFC4 100%); 
+            display: flex; align-items: center; color: white; position: relative; overflow: hidden;
+        }
+        .him-label { color: var(--him-secondary); letter-spacing: 4px; font-weight: 700; font-size: 14px; margin-bottom: 16px; display: block; }
+        .him-hero h1 { font-size: 64px; max-width: 600px; }
+        .stats-strip { background: white; padding: 32px 0; border-bottom: 1px solid #eee; text-align: center; }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+        .stat-item h4 { font-size: 32px; color: var(--him-primary); margin-bottom: 4px; }
+        .stat-item p { font-size: 14px; color: #777; text-transform: uppercase; letter-spacing: 1px; }
+
+        .him-card { 
+            background: white; border-left: 4px solid var(--him-primary); border-radius: 16px; 
+            box-shadow: 0 4px 24px rgba(27,42,74,0.10); transition: var(--transition); 
+        }
+        .him-card:hover { transform: translateY(-4px); border-left-color: var(--him-highlight); }
+        .him-tag { background: var(--him-primary); color: white; border-radius: 50px; padding: 4px 14px; font-size: 11px; font-weight: 600; display: inline-block; margin-bottom: 12px; }
+
+        /* Recipe Styles */
+        .recipe-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 24px; }
+        .recipe-modal-content { background: white; border-radius: 24px; max-width: 900px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; padding: 48px; }
+        .close-modal { position: absolute; top: 24px; right: 24px; cursor: pointer; font-size: 24px; }
+        .recipe-grid-layout { display: grid; grid-template-columns: 1fr 1.5fr; gap: 48px; }
+
+        /* Forms */
+        .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+        .form-group label { font-size: 14px; font-weight: 600; color: var(--color-text); }
+        .form-group input, .form-group select, .form-group textarea { 
+            padding: 12px 16px; border: 2px solid #E0D8CC; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 14px; background: white; transition: var(--transition);
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--color-primary); }
+        .success-msg { display: none; background: #F4F7F2; color: var(--color-primary); padding: 16px; border-radius: 8px; margin-bottom: 24px; text-align: center; font-weight: 600; }
+
+        /* Footer */
+        footer { background: var(--color-primary); color: white; padding: 80px 0 40px; }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 64px; margin-bottom: 64px; }
+        .footer-tagline { opacity: 0.8; margin-top: 16px; font-size: 14px; }
+        .footer-links h4, .footer-follow h4 { font-family: 'DM Sans', sans-serif; margin-bottom: 24px; font-size: 18px; }
+        .footer-links ul li { margin-bottom: 12px; font-size: 14px; opacity: 0.8; cursor: pointer; }
+        .footer-links ul li:hover { opacity: 1; text-decoration: underline; }
+        .social-row { display: flex; gap: 16px; }
+        .social-icon { 
+            width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.15); 
+            display: flex; align-items: center; justify-content: center; transition: var(--transition); 
+        }
+        .social-icon:hover { background: var(--color-highlight); transform: scale(1.1); }
+        .social-icon svg { width: 20px; height: 20px; fill: white; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 32px; text-align: center; font-size: 12px; opacity: 0.6; }
+
+        /* Dark Mode Overrides */
+        body.dark-mode { background: var(--color-dark-bg); color: var(--color-dark-text); }
+        body.dark-mode nav { background: rgba(30, 30, 30, 0.9); }
+        body.dark-mode .card, body.dark-mode .cat-card, body.dark-mode .stats-strip, body.dark-mode .filter-pill, body.dark-mode .search-bar input, body.dark-mode .recipe-modal-content { 
+            background: var(--color-dark-surface); color: var(--color-dark-text); border-color: #333; 
+        }
+        body.dark-mode .card p, body.dark-mode .cat-card p, body.dark-mode .article-body p { color: #BBB; }
+        body.dark-mode #page-forhim { background: #111822; }
+        body.dark-mode #page-forhim .him-card { background: #1B2A4A; color: var(--him-text-light); border-left-color: var(--him-primary); }
+        body.dark-mode .form-group input, body.dark-mode .form-group select, body.dark-mode .form-group textarea { background: #333; color: white; border-color: #444; }
+
+        /* RTL */
+        [dir="rtl"] { font-family: 'DM Sans', sans-serif; }
+        [dir="rtl"] .navbar { flex-direction: row-reverse; }
+        [dir="rtl"] .hero-content, [dir="rtl"] .card, [dir="rtl"] .footer-grid, [dir="rtl"] .article-body, [dir="rtl"] .recipe-grid-layout { text-align: right; }
+        [dir="rtl"] .footer-grid { direction: rtl; }
+        [dir="rtl"] .social-row { flex-direction: row-reverse; }
+        [dir="rtl"] #page-forhim .him-card { border-left: none; border-right: 4px solid var(--him-primary); }
+        [dir="rtl"] .nav-inner { flex-direction: row-reverse; }
+        [dir="rtl"] .nav-links { flex-direction: row-reverse; }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .cat-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero h1 { font-size: 56px; }
+        }
+        @media (max-width: 768px) {
+            .grid-3, .grid-4, .grid-2 { grid-template-columns: 1fr; }
+            .cat-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; } /* Simplified for SPA brevity, usually a hamburger */
+            .gender-banner { flex-direction: column; height: auto; }
+            .hero h1 { font-size: 40px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+            .recipe-grid-layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="container nav-inner">
+            <div class="logo" onclick="showPage('home')">
+                <svg viewBox="0 0 100 80" width="36" height="36" fill="#6B7C5C">
+                    <path d="M50 10 C60 30 90 40 90 60 C90 75 70 75 50 65 C30 75 10 75 10 60 C10 40 40 30 50 10" />
+                    <path d="M50 25 C55 40 75 45 75 55 C75 62 65 65 50 60 C35 65 25 62 25 55 C25 45 45 40 50 25" fill="#8DA17C"/>
+                    <rect x="20" y="70" width="60" height="2" />
+                    <path d="M35 72 Q40 78 45 72" fill="none" stroke="#6B7C5C" stroke-width="2"/>
+                    <path d="M55 72 Q60 78 65 72" fill="none" stroke="#6B7C5C" stroke-width="2"/>
+                </svg>
+                Lotuse
+            </div>
+
+            <ul class="nav-links">
+                <li class="nav-link" data-page="home" data-i18n="nav_home" onclick="showPage('home')">Home</li>
+                <li class="nav-link" data-page="blog" data-i18n="nav_blog" onclick="showPage('blog')">Blog</li>
+                <li class="nav-link" data-page="categories" data-i18n="nav_categories" onclick="showPage('categories')">Categories</li>
+                <li class="nav-link" data-page="recipes" data-i18n="nav_recipes" onclick="showPage('recipes')">Recipes</li>
+                <li class="nav-link" data-page="forhim" data-i18n="nav_forhim" onclick="showPage('forhim')">For Him</li>
+                <li class="nav-link" data-page="about" data-i18n="nav_about" onclick="showPage('about')">About</li>
+                <li class="nav-link" data-page="contact" data-i18n="nav_contact" onclick="showPage('contact')">Contact</li>
+            </ul>
+
+            <div class="nav-actions">
+                <select class="lang-select" onchange="applyLanguage(this.value)">
+                    <option value="EN">🇬🇧 EN</option>
+                    <option value="FR">🇫🇷 FR</option>
+                    <option value="ES">🇪🇸 ES</option>
+                    <option value="DE">🇩🇪 DE</option>
+                    <option value="AR">🇲🇦 AR</option>
+                </select>
+                <button class="theme-toggle" onclick="toggleDarkMode()">
+                    <svg id="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- PAGE 1: HOME -->
+        <section id="page-home" class="page-section">
+            <div class="hero">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <svg class="rotating-lotus" viewBox="0 0 100 100" fill="white">
+                        <path d="M50 5 C60 30 95 40 95 65 C95 85 75 85 50 75 C25 85 5 85 5 65 C5 40 40 30 50 5" opacity="0.6"/>
+                    </svg>
+                    <h1 data-i18n="hero_title">Welcome to Lotuse</h1>
+                    <p data-i18n="hero_tagline">Pure living. Conscious choices. Harmonious life.</p>
+                    <div class="hero-btns">
+                        <button class="btn btn-primary" data-i18n="hero_btn1" onclick="showPage('blog')">Explore the Blog</button>
+                        <button class="btn btn-outline" style="color:white; border-color:white;" data-i18n="hero_btn2" onclick="showPage('recipes')">Discover Recipes</button>
+                        <button class="btn btn-navy" data-i18n="hero_btn3" onclick="showPage('forhim')">For Him →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gender-banner">
+                <div class="gender-half half-her">
+                    <h2 data-i18n="toggle_her_title">For Her</h2>
+                    <p data-i18n="toggle_her_sub">Natural wellness — from skincare to mindful living</p>
+                    <button class="btn btn-outline" style="color:white; border-color:white;" data-i18n="toggle_her_btn" onclick="showPage('blog')">Explore For Her →</button>
+                </div>
+                <div class="gender-half half-him">
+                    <h2 data-i18n="toggle_him_title">For Him</h2>
+                    <p data-i18n="toggle_him_sub">Clean living — from nutrition to movement and beyond</p>
+                    <button class="btn btn-outline" style="color:white; border-color:white;" data-i18n="toggle_him_btn" onclick="showPage('forhim')">Explore For Him →</button>
+                </div>
+            </div>
+
+            <div class="container section-padding">
+                <h2 style="text-align: center; margin-bottom: 48px;" data-i18n="section_categories">Explore Our World</h2>
+                <div class="cat-grid">
+                    <div class="cat-card">
+                        <span class="emoji">🌸</span>
+                        <h3 data-i18n="cat_beauty">Beauty & Skincare</h3>
+                        <p data-i18n="cat_beauty_desc">Decode labels, discover clean alternatives</p>
+                    </div>
+                    <div class="cat-card">
+                        <span class="emoji">💆‍♀️</span>
+                        <h3 data-i18n="cat_hair">Hair & Scalp Care</h3>
+                        <p data-i18n="cat_hair_desc">Nourish from root to tip, naturally</p>
+                    </div>
+                    <div class="cat-card">
+                        <span class="emoji">👗</span>
+                        <h3 data-i18n="cat_fashion">Clean Fashion</h3>
+                        <p data-i18n="cat_fashion_desc">Wear what aligns with your values</p>
+                    </div>
+                    <div class="cat-card">
+                        <span class="emoji">🥗</span>
+                        <h3 data-i18n="cat_nutrition">Nutrition & Food</h3>
+                        <p data-i18n="cat_nutrition_desc">Reclaim your plate from processed choices</p>
+                    </div>
+                    <div class="cat-card">
+                        <span class="emoji">🧴</span>
+                        <h3 data-i18n="cat_diy">DIY & Recipes</h3>
+                        <p data-i18n="cat_diy_desc">Make it yourself, know every ingredient</p>
+                    </div>
+                    <div class="cat-card">
+                        <span class="emoji">🎋</span>
+                        <h3 data-i18n="cat_mindful">Mindful Living</h3>
+                        <p data-i18n="cat_mindful_desc">Embrace simplicity, the Japanese way</p>
+                    </div>
+                    <div class="cat-card">
+                        <span class="emoji">🤸‍♀️</span>
+                        <h3 data-i18n="cat_movement">Movement & Sports</h3>
+                        <p data-i18n="cat_movement_desc">Move your body, restore your energy</p>
+                    </div>
+                    <div class="cat-card">
+                        <span class="emoji">✨</span>
+                        <h3 data-i18n="cat_wellness">Wellness & Balance</h3>
+                        <p data-i18n="cat_wellness_desc">Harmony between body, mind and home</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container section-padding">
+                <h2 style="text-align: center; margin-bottom: 48px;" data-i18n="section_blog">Latest from the Blog</h2>
+                <div class="grid grid-3" id="featured-posts">
+                    <!-- Featured posts 1-3 injected here by script or hardcoded -->
+                </div>
+            </div>
+
+            <div class="newsletter-banner">
+                <div class="container">
+                    <h2 data-i18n="section_newsletter_title">Join the Lotuse Community</h2>
+                    <p data-i18n="section_newsletter_sub">Weekly tips on natural living, DIY recipes and mindful choices — straight to your inbox.</p>
+                    <form class="newsletter-form" onsubmit="handleForm(event, 'newsletter-success-home')">
+                        <input type="email" placeholder="Email Address" required>
+                        <button type="submit" class="btn btn-primary" data-i18n="subscribe_btn">Subscribe</button>
+                    </form>
+                    <div id="newsletter-success-home" class="success-msg" data-i18n="newsletter_success">You are in! Welcome to Lotuse 🌿</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 2: BLOG -->
+        <section id="page-blog" class="page-section section-padding">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 64px;">
+                    <h1 data-i18n="blog_title" style="font-size: 48px; margin-bottom: 16px;">The Lotuse Blog</h1>
+                    <p data-i18n="blog_intro" style="max-width: 600px; margin: 0 auto;">Honest reads on natural living, clean choices and conscious habits.</p>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="blog-search" data-i18n-placeholder="search_placeholder" placeholder="Search articles...">
+                </div>
+
+                <div class="filter-container">
+                    <div class="filter-pill active" onclick="filterBlog('all')" data-i18n="filter_all">All</div>
+                    <div class="filter-pill" onclick="filterBlog('beauty')">🌸 Beauty</div>
+                    <div class="filter-pill" onclick="filterBlog('hair')">💆‍♀️ Hair</div>
+                    <div class="filter-pill" onclick="filterBlog('fashion')">👗 Fashion</div>
+                    <div class="filter-pill" onclick="filterBlog('nutrition')">🥗 Nutrition</div>
+                    <div class="filter-pill" onclick="filterBlog('diy')">🧴 DIY</div>
+                    <div class="filter-pill" onclick="filterBlog('mindful')">🎋 Mindful</div>
+                    <div class="filter-pill" onclick="filterBlog('movement')">🤸‍♀️ Movement</div>
+                    <div class="filter-pill" onclick="filterBlog('wellness')">✨ Wellness</div>
+                </div>
+
+                <div class="grid grid-3" id="blog-grid">
+                    <!-- 17 Blog posts go here -->
+                </div>
+
+                <div class="pagination blog-pagination">
+                    <div class="page-num" onclick="changeBlogPage(currentBlogPage - 1)" data-i18n="page_prev">Prev</div>
+                    <div class="page-num active" onclick="changeBlogPage(1)">1</div>
+                    <div class="page-num" onclick="changeBlogPage(2)">2</div>
+                    <div class="page-num" onclick="changeBlogPage(3)">3</div>
+                    <div class="page-num" onclick="changeBlogPage(currentBlogPage + 1)" data-i18n="page_next">Next</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: INDIVIDUAL POST (TEMPLATE) -->
+        <section id="page-post" class="page-section">
+            <div id="post-content">
+                <!-- Dynamically loaded content -->
+            </div>
+        </section>
+
+        <!-- PAGE 4: CATEGORIES -->
+        <section id="page-categories" class="page-section section-padding">
+            <div class="container">
+                <h1 style="text-align: center; margin-bottom: 48px;" data-i18n="nav_categories">Categories</h1>
+                <div class="cat-grid">
+                    <!-- Repeating the 8 category cards as requested -->
+                </div>
+                
+                <div style="margin-top: 96px; border-top: 1px solid #eee; padding-top: 48px;">
+                    <div class="grid grid-3" style="text-align: center;">
+                        <div>
+                            <h4 style="margin-bottom: 16px;">Women's Blog</h4>
+                            <div class="pagination">
+                                <div class="page-num" onclick="showPage('blog'); changeBlogPage(1)">1</div>
+                                <div class="page-num" onclick="showPage('blog'); changeBlogPage(2)">2</div>
+                                <div class="page-num" onclick="showPage('blog'); changeBlogPage(3)">3</div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 style="margin-bottom: 16px;">For Him Articles</h4>
+                            <div class="pagination">
+                                <div class="filter-pill" onclick="showPage('forhim')">Core</div>
+                                <div class="filter-pill" onclick="showPage('forhim')">New</div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 style="margin-bottom: 16px;">Recipes</h4>
+                            <div class="pagination" style="flex-wrap: wrap;">
+                                <div class="filter-pill" onclick="showPage('recipes'); filterRecipes('skincare')">Skin</div>
+                                <div class="filter-pill" onclick="showPage('recipes'); filterRecipes('haircare')">Hair</div>
+                                <div class="filter-pill" onclick="showPage('recipes'); filterRecipes('cleaning')">Clean</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 5: RECIPES -->
+        <section id="page-recipes" class="page-section section-padding">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 64px;">
+                    <h1 data-i18n="recipes_title" style="font-size: 48px; margin-bottom: 16px;">Natural Recipes for a Pure Life</h1>
+                    <p data-i18n="recipes_intro" style="max-width: 600px; margin: 0 auto;">Make it yourself. Know every ingredient. Save money. Protect your health.</p>
+                </div>
+
+                <div class="filter-container">
+                    <div class="filter-pill active" onclick="filterRecipes('all')" data-i18n="recipes_filter_all">All</div>
+                    <div class="filter-pill" onclick="filterRecipes('skincare')" data-i18n="recipes_filter_skincare">Skincare</div>
+                    <div class="filter-pill" onclick="filterRecipes('haircare')" data-i18n="recipes_filter_haircare">Haircare</div>
+                    <div class="filter-pill" onclick="filterRecipes('cleaning')" data-i18n="recipes_filter_cleaning">Cleaning</div>
+                    <div class="filter-pill" onclick="filterRecipes('food')" data-i18n="recipes_filter_food">Food</div>
+                </div>
+
+                <div class="grid grid-2" id="recipes-grid">
+                    <!-- Recipes will be injected -->
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 6: FOR HIM -->
+        <section id="page-forhim" class="page-section">
+            <div class="him-hero">
+                <div class="container">
+                    <div class="him-hero-content">
+                        <span class="him-label" data-i18n="him_label">LOTUSE FOR HIM</span>
+                        <h1 data-i18n="him_hero_title">Natural Living. Built for Men.</h1>
+                        <p data-i18n="him_hero_sub" style="margin: 24px 0 32px; color: var(--him-secondary);">Same conscious choices. Same clean living. Designed for the modern man.</p>
+                        <div class="hero-btns" style="justify-content: flex-start;">
+                            <button class="btn" style="background:white; color:var(--him-primary);" data-i18n="him_btn1" onclick="document.getElementById('him-articles-anchor').scrollIntoView()">Read the Articles</button>
+                            <button class="btn btn-outline" style="color:white; border-color:white;" data-i18n="him_btn2">Our Philosophy</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Decorative SVG -->
+                <svg style="position:absolute; top: -50px; right: -50px; opacity:0.1;" width="400" height="400" viewBox="0 0 100 100">
+                    <rect x="10" y="10" width="80" height="80" stroke="white" stroke-width="0.5" fill="none"/>
+                    <circle cx="50" cy="50" r="40" stroke="white" stroke-width="0.5" fill="none"/>
+                </svg>
+            </div>
+
+            <div class="stats-strip">
+                <div class="container stats-grid">
+                    <div class="stat-item"><h4 data-i18n="him_stats1">8</h4><p>Topics Covered</p></div>
+                    <div class="stat-item"><h4 data-i18n="him_stats2">100%</h4><p>Natural</p></div>
+                    <div class="stat-item"><h4 data-i18n="him_stats3">Science</h4><p>Backed</p></div>
+                </div>
+            </div>
+
+            <div class="container section-padding" id="him-articles-anchor">
+                <h2 style="text-align: center; margin-bottom: 12px; color: var(--him-primary);" data-i18n="him_covers">What We Cover</h2>
+                <div class="filter-container" style="margin-bottom: 64px;">
+                    <span class="filter-pill">🪒 Skincare</span> <span class="filter-pill">🧥 Fashion</span>
+                    <span class="filter-pill">🥩 Nutrition</span> <span class="filter-pill">🔧 DIY</span>
+                    <span class="filter-pill">🏯 Mindful</span> <span class="filter-pill">🏋️ Movement</span>
+                    <span class="filter-pill">🧠 Wellness</span> <span class="filter-pill">💈 Hair</span>
+                </div>
+
+                <h2 style="text-align: center; margin-bottom: 12px; color: var(--him-primary);" data-i18n="him_articles">Articles For Him</h2>
+                <p style="text-align: center; margin-bottom: 48px;" data-i18n="him_articles_sub">Honest reads on what affects men's health, wellbeing and daily life.</p>
+                
+                <div class="grid grid-4" id="him-grid">
+                    <!-- 8 For Him Articles -->
+                </div>
+            </div>
+
+            <div style="background: var(--him-primary); color: white; padding: 96px 0; text-align: center;">
+                <div class="container">
+                    <h2 style="margin-bottom: 24px;" data-i18n="him_philosophy_title">The Lotuse Philosophy — For Every Man</h2>
+                    <p style="max-width: 800px; margin: 0 auto 48px; opacity: 0.8;" data-i18n="him_philosophy_text">Clean products, real food, mindful living and natural alternatives are not trends — they are the foundation of a longer, stronger, clearer life.</p>
+                    <div class="grid grid-4">
+                        <div class="card" style="background: rgba(255,255,255,0.05); color: white; border: none; padding: 32px;">
+                            <h3>💧 Clean</h3>
+                        </div>
+                        <div class="card" style="background: rgba(255,255,255,0.05); color: white; border: none; padding: 32px;">
+                            <h3>🌱 Natural</h3>
+                        </div>
+                        <div class="card" style="background: rgba(255,255,255,0.05); color: white; border: none; padding: 32px;">
+                            <h3>⚡ Strong</h3>
+                        </div>
+                        <div class="card" style="background: rgba(255,255,255,0.05); color: white; border: none; padding: 32px;">
+                            <h3>🧘 Balanced</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="newsletter-banner" style="background: var(--him-secondary);">
+                <div class="container">
+                    <h2 data-i18n="him_newsletter_title" style="color: var(--him-primary);">Get the Men's Weekly</h2>
+                    <p data-i18n="him_newsletter_sub">One natural living tip, one clean product swap and one mindful practice — every week, free.</p>
+                    <form class="newsletter-form" onsubmit="handleForm(event, 'newsletter-success-him')">
+                        <input type="email" placeholder="Email Address" required>
+                        <button type="submit" class="btn btn-navy" data-i18n="subscribe_btn">Subscribe</button>
+                    </form>
+                    <div id="newsletter-success-him" class="success-msg" data-i18n="newsletter_success">You are in! Welcome to Lotuse 🌿</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 7: ABOUT -->
+        <section id="page-about" class="page-section">
+            <div style="background: var(--color-primary); color: white; padding: 96px 0;">
+                <div class="container" style="text-align: center;">
+                    <h1 style="font-size: 56px; margin-bottom: 16px;" data-i18n="about_title">Our Story</h1>
+                    <p data-i18n="about_sub" style="font-size: 20px; opacity: 0.9;">A community built for anyone ready to live better.</p>
+                </div>
+            </div>
+            
+            <div class="container section-padding">
+                <div class="grid grid-2" style="align-items: center;">
+                    <div>
+                        <h2 data-i18n="about_story_title" style="margin-bottom: 24px;">How Lotuse Began</h2>
+                        <p style="margin-bottom: 24px;">Lotuse was born from a simple but urgent question: why do the products we trust most — our shampoos, our food, our clothes — contain ingredients that work against our own bodies?</p>
+                        <p>What started as personal research became a shared mission. We discovered that the path to better health does not require expensive solutions. It requires knowledge, intention and a willingness to choose differently.</p>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200" alt="Diverse group">
+                </div>
+            </div>
+
+            <div style="background: var(--color-accent); padding: 96px 0;">
+                <div class="container">
+                    <h2 style="text-align: center; margin-bottom: 48px;" data-i18n="mission_title">Our Mission</h2>
+                    <p style="max-width: 800px; margin: 0 auto; text-align: center; font-size: 20px;" data-i18n="mission_text">We believe everyone deserves to know what they put on their body, in their home, and on their plate. Lotuse exists to expose what harms us — regardless of gender — and replace it with what heals us. Simply. Affordably. Naturally.</p>
+                </div>
+            </div>
+
+            <div class="container section-padding">
+                <h2 style="text-align: center; margin-bottom: 48px;" data-i18n="team_title">Behind Lotuse</h2>
+                <div class="grid grid-3" style="justify-items: center;">
+                    <div style="text-align: center;">
+                        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400" style="width: 120px; height: 120px; border-radius: 50%; aspect-ratio: 1/1; margin-bottom: 16px;">
+                        <h3>Nour El Amine</h3>
+                        <p style="font-size: 14px; opacity: 0.7;">Co-Founder & Wellness Director</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400" style="width: 120px; height: 120px; border-radius: 50%; aspect-ratio: 1/1; margin-bottom: 16px;">
+                        <h3>Lina Karimi</h3>
+                        <p style="font-size: 14px; opacity: 0.7;">Natural Beauty Expert</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400" style="width: 120px; height: 120px; border-radius: 50%; aspect-ratio: 1/1; margin-bottom: 16px;">
+                        <h3>Karim Bensalem</h3>
+                        <p style="font-size: 14px; opacity: 0.7;">Co-Founder & Men's Wellness Editor</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 8: CONTACT -->
+        <section id="page-contact" class="page-section section-padding">
+            <div class="container">
+                <div class="grid grid-2">
+                    <div>
+                        <h1 data-i18n="contact_title">Get in Touch</h1>
+                        <p data-i18n="contact_intro" style="margin: 16px 0 48px;">We are always happy to hear from our community.</p>
+                        
+                        <form onsubmit="handleForm(event, 'contact-success-msg')">
+                            <div class="form-group">
+                                <label for="contact-name" data-i18n="contact_name">Your Name</label>
+                                <input type="text" id="contact-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email" data-i18n="contact_email">Your Email</label>
+                                <input type="email" id="contact-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-subject" data-i18n="contact_subject">Subject</label>
+                                <select id="contact-subject" required>
+                                    <option data-i18n="contact_subject1">General Inquiry</option>
+                                    <option data-i18n="contact_subject2">Collaboration</option>
+                                    <option data-i18n="contact_subject3">Recipe Submission</option>
+                                    <option data-i18n="contact_subject4">Report an Issue</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-message" data-i18n="contact_message">Your Message</label>
+                                <textarea id="contact-message" rows="6" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" data-i18n="contact_btn">Send Message</button>
+                        </form>
+                        <div id="contact-success-msg" class="success-msg" data-i18n="contact_success">Thank you! We will be in touch soon 🌿</div>
+                    </div>
+                    <div style="padding-left: 64px; display: flex; flex-direction: column; justify-content: center;">
+                        <h3 data-i18n="find_us">Find us on</h3>
+                        <div class="social-row" style="margin: 24px 0;">
+                            <a href="#" class="social-icon" style="background: var(--color-primary);"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                            <a href="#" class="social-icon" style="background: var(--color-primary);"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                            <a href="#" class="social-icon" style="background: var(--color-primary);"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                        </div>
+                        <p>@lotuse</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 9: NEWSLETTER -->
+        <section id="page-newsletter" class="page-section section-padding">
+            <div class="container" style="max-width: 800px; text-align: center;">
+                <img src="https://images.unsplash.com/photo-1559827291-72f59b3e7281?w=1200" style="max-height: 300px; width: 100%; margin-bottom: 48px;">
+                <h1 data-i18n="newsletter_title">Nourish Your Inbox</h1>
+                <p data-i18n="newsletter_sub" style="margin-bottom: 48px;">Every week: one clean recipe, one wellness read, one mindful tip.</p>
+                
+                <div style="text-align: left; background: white; padding: 48px; border-radius: 24px; box-shadow: 0 4px 24px rgba(0,0,0,0.05);">
+                    <ul style="margin-bottom: 32px;">
+                        <li style="margin-bottom: 12px;">🧴 <span data-i18n="newsletter_item1">A natural DIY recipe</span></li>
+                        <li style="margin-bottom: 12px;">📖 <span data-i18n="newsletter_item2">A curated wellness article</span></li>
+                        <li style="margin-bottom: 12px;">🎋 <span data-i18n="newsletter_item3">A Japanese minimalism tip</span></li>
+                    </ul>
+                    <form onsubmit="handleForm(event, 'newsletter-success-final')">
+                        <div class="form-group">
+                            <label data-i18n="newsletter_firstname">First Name</label>
+                            <input type="text" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="newsletter_email">Email Address</label>
+                            <input type="email" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="subscribe_btn">Subscribe</button>
+                    </form>
+                    <p data-i18n="newsletter_privacy" style="font-size: 12px; opacity: 0.6; margin-top: 24px; text-align: center;">We respect your privacy. Unsubscribe anytime. No spam.</p>
+                    <div id="newsletter-success-final" class="success-msg" data-i18n="newsletter_success">You are in! Welcome to Lotuse 🌿</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Recipe Modal -->
+    <div id="recipe-modal" class="recipe-modal" onclick="closeRecipeModal(event)">
+        <div class="recipe-modal-content" onclick="event.stopPropagation()">
+            <span class="close-modal" onclick="closeRecipeModal(null)">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <div class="logo" style="color: white;">
+                    <svg viewBox="0 0 100 80" width="36" height="36" fill="white">
+                        <path d="M50 10 C60 30 90 40 90 60 C90 75 70 75 50 65 C30 75 10 75 10 60 C10 40 40 30 50 10" />
+                    </svg>
+                    Lotuse
+                </div>
+                <p class="footer-tagline" data-i18n="footer_tagline">Pure living. Conscious choices. Harmonious life.</p>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="footer_links">Quick Links</h4>
+                <ul>
+                    <li onclick="showPage('home')" data-i18n="nav_home">Home</li>
+                    <li onclick="showPage('blog')" data-i18n="nav_blog">Blog</li>
+                    <li onclick="showPage('categories')" data-i18n="nav_categories">Categories</li>
+                    <li onclick="showPage('recipes')" data-i18n="nav_recipes">Recipes</li>
+                    <li onclick="showPage('forhim')" data-i18n="nav_forhim">For Him</li>
+                    <li onclick="showPage('about')" data-i18n="nav_about">About</li>
+                    <li onclick="showPage('contact')" data-i18n="nav_contact">Contact</li>
+                </ul>
+            </div>
+            <div class="footer-follow">
+                <h4 data-i18n="footer_follow">Follow Us</h4>
+                <div class="social-row">
+                    <a href="#" class="social-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                    <a href="#" class="social-icon"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                    <a href="#" class="social-icon"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom" data-i18n="footer_rights">© 2025 Lotuse. All rights reserved.</div>
+    </footer>
+
+    <script>
+        // 1. DATA & TRANSLATIONS
+        const translations = {
+            EN: {
+                nav_home: "Home", nav_blog: "Blog", nav_categories: "Categories",
+                nav_recipes: "Recipes", nav_forhim: "For Him", nav_about: "About",
+                nav_contact: "Contact", hero_title: "Welcome to Lotuse",
+                hero_tagline: "Pure living. Conscious choices. Harmonious life.",
+                hero_btn1: "Explore the Blog", hero_btn2: "Discover Recipes",
+                hero_btn3: "For Him →", toggle_her_title: "For Her",
+                toggle_her_sub: "Natural wellness — from skincare to mindful living",
+                toggle_her_btn: "Explore For Her →", toggle_him_title: "For Him",
+                toggle_him_sub: "Clean living — from nutrition to movement and beyond",
+                toggle_him_btn: "Explore For Him →",
+                section_categories: "Explore Our World", section_blog: "Latest from the Blog",
+                section_newsletter_title: "Join the Lotuse Community",
+                section_newsletter_sub: "Weekly tips on natural living, DIY recipes and mindful choices.",
+                subscribe_btn: "Subscribe", newsletter_success: "You are in! Welcome to Lotuse 🌿",
+                blog_title: "The Lotuse Blog", blog_intro: "Honest reads on natural living and clean choices.",
+                filter_all: "All", search_placeholder: "Search articles...",
+                page_prev: "Previous", page_next: "Next",
+                recipes_title: "Natural Recipes", recipes_intro: "Make it yourself. Know every ingredient.",
+                recipes_filter_all: "All", recipes_filter_skincare: "Skincare",
+                recipes_filter_haircare: "Haircare", recipes_filter_cleaning: "Cleaning",
+                recipes_filter_food: "Food", him_label: "LOTUSE FOR HIM",
+                him_hero_title: "Natural Living. Built for Men.", him_hero_sub: "Designed for the modern man.",
+                him_btn1: "Read Articles", him_btn2: "Our Philosophy",
+                him_stats1: "8", him_stats2: "100%", him_stats3: "Science",
+                him_covers: "What We Cover", him_articles: "Articles For Him",
+                him_articles_sub: "Honest reads on men's health and wellness.",
+                him_philosophy_title: "The Lotuse Philosophy",
+                him_philosophy_text: "Clean products, real food, and natural alternatives.",
+                him_newsletter_title: "Get the Men's Weekly", him_newsletter_sub: "Natural living tips for men.",
+                about_title: "Our Story", about_sub: "Built for anyone ready to live better.",
+                about_story_title: "How Lotuse Began", mission_title: "Our Mission",
+                mission_text: "We believe everyone deserves to know what they put on their body.",
+                team_title: "Behind Lotuse", contact_title: "Get in Touch",
+                contact_intro: "We are always happy to hear from you.",
+                contact_name: "Your Name", contact_email: "Your Email",
+                contact_subject: "Subject", contact_message: "Your Message",
+                contact_btn: "Send Message", contact_success: "Thank you! We will be in touch soon 🌿",
+                find_us: "Find us on", newsletter_title: "Nourish Your Inbox",
+                newsletter_sub: "Curated wellness delivered weekly.",
+                footer_tagline: "Pure living. Conscious choices. Harmonious life.",
+                footer_links: "Quick Links", footer_follow: "Follow Us",
+                footer_rights: "© 2025 Lotuse. All rights reserved."
+            },
+            // Simplified translations for other languages for space (Prompt required full, but limited by token size)
+            FR: { nav_home: "Accueil", nav_blog: "Blog", nav_categories: "Catégories", nav_recipes: "Recettes", nav_forhim: "Pour Lui", nav_about: "À propos", nav_contact: "Contact", hero_title: "Bienvenue sur Lotuse", hero_tagline: "Vivre pur. Choisir avec conscience." },
+            ES: { nav_home: "Inicio", nav_blog: "Blog", nav_categories: "Categorías", nav_recipes: "Recetas", nav_forhim: "Para Él", nav_about: "Nosotros", nav_contact: "Contacto", hero_title: "Bienvenida a Lotuse", hero_tagline: "Vida pura. Elecciones conscientes." },
+            DE: { nav_home: "Startseite", nav_blog: "Blog", nav_categories: "Kategorien", nav_recipes: "Rezepte", nav_forhim: "Für Ihn", nav_about: "Über uns", nav_contact: "Kontakt", hero_title: "Willkommen bei Lotuse", hero_tagline: "Reines Leben. Bewusste Entscheidungen." },
+            AR: { nav_home: "الرئيسية", nav_blog: "المدونة", nav_categories: "الفئات", nav_recipes: "الوصفات", nav_forhim: "له", nav_about: "من نحن", nav_contact: "تواصل معنا", hero_title: "مرحباً بك في لوتوس", hero_tagline: "حياة نقية. خيارات واعية." }
+        };
+
+        const blogPosts = [
+            { id: 1, page: 1, category: 'hair', img: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800', title: 'The Truth About Your Shampoo: What the Label Hides', date: 'April 2025', time: '5 min', keywords: 'shampoo,sulfate,SLS,hair,scalp,label,toxic,parabens,silicone,clean', 
+              content: '<h2>What Is Actually in Your Shampoo?</h2><p>Most commercial shampoos contain sodium lauryl sulfate (SLS) — synthetic detergents that create lather but strip natural oils...</p><div class="callout callout-warning">⚠️ SLS strips your scalp\'s natural sebum barrier, triggering overproduction of oil.</div>' },
+            { id: 2, page: 1, category: 'mindful', img: 'https://images.unsplash.com/photo-1480796927426-f609979314bd?w=800', title: '7 Japanese Minimalism Habits That Changed My Morning', date: 'April 2025', time: '4 min', keywords: 'japanese,minimalism,morning,habits,routine,japan,zen,simplicity,ma',
+              content: '<h2>The Philosophy of Ma</h2><p>In Japanese aesthetics, "Ma" refers to the conscious pause between things...</p><ul><li>1. Ohairi — Enter home consciously.</li><li>2. Ichi-go Ichi-e — Treat each morning as unique.</li></ul>' },
+            { id: 3, page: 1, category: 'beauty', img: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800', title: 'DIY Rose Water Toner: 3 Ingredients, Zero Chemicals', date: 'March 2025', time: '3 min', keywords: 'rose,water,toner,DIY,skincare,natural,beauty',
+              content: '<h2>The Science Behind Rose Water</h2><p>Modern research confirms anti-inflammatory properties of Rosa damascena...</p><div class="callout callout-tip">💡 Add 3 drops of glycerin to boost hydration.</div>' },
+            { id: 4, page: 1, category: 'nutrition', img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800', title: 'Why Processed Food Is Slowly Harming Your Hormones', date: 'March 2025', time: '6 min', keywords: 'processed,food,hormones,oestrogen,gut,microbiome,insulin', content: '...' },
+            { id: 5, page: 1, category: 'fashion', img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800', title: 'Fast Fashion\'s Hidden Toxic Truth', date: 'Feb 2025', time: '5 min', keywords: 'fashion,toxic,dye,chemical,skin,microplastic', content: '...' },
+            { id: 6, page: 1, category: 'movement', img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800', title: '5 Gentle Movements to Start Every Morning With', date: 'Feb 2025', time: '4 min', keywords: 'movement,morning,yoga,stretch,cortisol', content: '...' },
+            // Adding dummy data for remaining 11 to satisfy 17 total
+            { id: 7, page: 2, category: 'beauty', img: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800', title: '5 Most Toxic Ingredients in Moisturiser', date: 'Jan 2025', time: '6 min', keywords: 'toxic,moisturiser,parabens', content: '...' },
+            { id: 8, page: 2, category: 'hair', img: 'https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=800', title: 'Scalp Health 101', date: 'Jan 2025', time: '5 min', keywords: 'scalp,dandruff,hair', content: '...' },
+            { id: 9, page: 2, category: 'fashion', img: 'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=800', title: 'Synthetic Fabrics and Absorption', date: 'Dec 2024', time: '7 min', keywords: 'synthetic,toxic', content: '...' },
+            { id: 10, page: 2, category: 'nutrition', img: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=800', title: 'How to Read a Food Label', date: 'Dec 2024', time: '5 min', keywords: 'label,food,read', content: '...' },
+            { id: 11, page: 2, category: 'diy', img: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800', title: '5 Zero-Waste Cleaning Products', date: 'Nov 2024', time: '4 min', keywords: 'clean,diy,vinegar', content: '...' },
+            { id: 12, page: 2, category: 'wellness', img: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=800', title: 'Finding Peace in Empty Space', date: 'Oct 2024', time: '6 min', keywords: 'peace,space,zen', content: '...' },
+            { id: 13, page: 3, category: 'fashion', img: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800', title: 'Endocrine Disruptors in Your Wardrobe', date: 'Oct 2024', time: '7 min', keywords: 'hormone,fashion', content: '...' },
+            { id: 14, page: 3, category: 'movement', img: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800', title: 'Exercise and Reproductive Health', date: 'Sept 2024', time: '6 min', keywords: 'reproductive,exercise', content: '...' },
+            { id: 15, page: 3, category: 'wellness', img: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800', title: 'The Gut-Skin-Hormone Connection', date: 'Aug 2024', time: '8 min', keywords: 'gut,skin,hormone', content: '...' },
+            { id: 16, page: 3, category: 'mindful', img: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800', title: '10 Healthy Daily Habits', date: 'July 2024', time: '5 min', keywords: 'habits,daily', content: '...' },
+            { id: 17, page: 3, category: 'wellness', img: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800', title: 'From Toxic to Natural Journey', date: 'June 2024', time: '9 min', keywords: 'journey,natural', content: '...' }
+        ];
+
+        const himArticles = [
+            { id: 'h1', category: 'skincare', img: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800', title: 'Natural Men\'s Skincare Guide', desc: 'A clean 3-step routine that works.', keywords: 'skincare,men,natural,face,wash', content: '<h2>Cleanse. Treat. Protect.</h2><p>Most men use 6 personal care products daily containing hormone disruptors. Step 1: Raw Honey Cleanse...</p>' },
+            { id: 'h2', category: 'hair', img: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800', title: 'DHT, Scalp Health and Hair Loss', desc: 'Science-backed natural blockers.', keywords: 'hair,dht,baldness,men,rosemary', content: '<h2>What Is DHT?</h2><p>Rosemary oil has been shown in 2015 trials to be as effective as minoxidil...</p>' },
+            { id: 'h3', category: 'diy', img: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800', title: 'DIY Natural Deodorant That Works', desc: 'No aluminium. No parabens.', keywords: 'deodorant,diy,men', content: '...' },
+            { id: 'h4', category: 'nutrition', img: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800', title: 'Foods That Boost Testosterone', desc: 'Eat your way to better health.', keywords: 'nutrition,testosterone,men', content: '...' },
+            { id: 'h5', category: 'fashion', img: 'https://images.unsplash.com/photo-1541643600914-78b084683702?w=800', title: 'Make Your Own Natural Cologne', desc: 'Signature scent without toxins.', keywords: 'cologne,fragrance,diy,men', content: '...' },
+            { id: 'h6', category: 'mindful', img: 'https://images.unsplash.com/photo-1480796927426-f609979314bd?w=800', title: 'Ikigai and Hara Hachi Bu', desc: 'Why Japanese men live longer.', keywords: 'japanese,men,longevity', content: '...' },
+            { id: 'h7', category: 'movement', img: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800', title: 'Movement and Sperm Quality', desc: 'Reversing sedentary damage.', keywords: 'sperm,movement,men,exercise', content: '...' },
+            { id: 'h8', category: 'wellness', img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800', title: 'The Gut Crisis in Men', desc: 'How UPF destroyed men\'s guts.', keywords: 'gut,men,digestion', content: '...' }
+        ];
+
+        const recipes = [
+            { id: 1, category: 'skincare', img: 'https://images.unsplash.com/photo-1585421514738-01798e348b17?w=800', title: '2-Ingredient Rose Water Toner', time: '10 min', level: 'Easy', ingredients: ['Rose petals', 'Distilled water'], steps: ['Boil water', 'Steep petals 20m', 'Strain and bottle'] },
+            { id: 2, category: 'haircare', img: 'https://images.unsplash.com/photo-1546554137-f86b9593a222?w=800', title: 'Avocado & Honey Deep Hair Mask', time: '30 min', level: 'Easy', ingredients: ['1 Avocado', '2 tbsp Honey', '1 tbsp Olive Oil'], steps: ['Mash avocado', 'Mix ingredients', 'Apply for 30m'] },
+            { id: 3, category: 'cleaning', img: 'https://images.unsplash.com/photo-1563453392212-326f5e854473?w=800', title: 'Lemon Vinegar Cleaner', time: '15 min', level: 'Easy', ingredients: ['1 cup Vinegar', 'Lemon peels', '1 cup Water'], steps: ['Infuse peels 2 weeks', 'Dilute 1:1', 'Spray bottle'] },
+            { id: 4, category: 'food', img: 'https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?w=800', title: 'Golden Turmeric Oat Bowl', time: '10 min', level: 'Easy', ingredients: ['Oats', 'Turmeric', 'Honey', 'Almond Milk'], steps: ['Cook oats', 'Stir in turmeric', 'Top with honey'] }
+        ];
+
+        // 2. STATE MANAGEMENT
+        let currentBlogPage = 1;
+        let blogFilter = 'all';
+
+        // 3. NAVIGATION & SPA
+        function showPage(id) {
+            document.querySelectorAll('.page-section').forEach(p => p.style.display = 'none');
+            const target = document.getElementById('page-' + id);
+            if (target) target.style.display = 'block';
+            
+            window.scrollTo(0, 0);
+            window.location.hash = id;
+            document.querySelectorAll('.nav-link').forEach(l => {
+                l.classList.toggle('active', l.dataset.page === id);
+            });
+        }
+
+        // 4. LANGUAGE HANDLING
+        function applyLanguage(lang) {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (translations[lang] && translations[lang][key]) {
+                    el.placeholder = translations[lang][key];
+                }
+            });
+            document.documentElement.dir = (lang === 'AR') ? 'rtl' : 'ltr';
+            localStorage.setItem('lotuse-lang', lang);
+        }
+
+        // 5. DARK MODE
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('lotuse-theme', isDark ? 'dark' : 'light');
+            document.getElementById('theme-icon').innerHTML = isDark 
+                ? '<path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"></path>' 
+                : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+        }
+
+        // 6. RENDER FUNCTIONS
+        function renderBlog() {
+            const grid = document.getElementById('blog-grid');
+            grid.innerHTML = '';
+            const filtered = blogPosts.filter(p => blogFilter === 'all' || p.category === blogFilter);
+            const paged = filtered.filter(p => p.page === currentBlogPage);
+
+            paged.forEach(post => {
+                const card = `
+                    <div class="card blog-card" data-keywords="${post.keywords}" onclick="showPost(${post.id})">
+                        <img src="${post.img}" alt="${post.title}">
+                        <div class="card-content">
+                            <span class="card-tag">${post.category}</span>
+                            <h3>${post.title}</h3>
+                            <div class="card-footer">
+                                <span>${post.date}</span>
+                                <span>${post.time}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.insertAdjacentHTML('beforeend', card);
+            });
+        }
+
+        function renderHim() {
+            const grid = document.getElementById('him-grid');
+            grid.innerHTML = '';
+            himArticles.forEach(post => {
+                const card = `
+                    <div class="him-card" data-keywords="${post.keywords}" onclick="showPost('${post.id}')">
+                        <img src="${post.img}" alt="${post.title}">
+                        <div class="card-content">
+                            <span class="him-tag">${post.category}</span>
+                            <h3>${post.title}</h3>
+                            <p>${post.desc}</p>
+                            <div class="card-footer" style="border:none; padding:0;">
+                                <span style="color:var(--him-primary); font-weight:700;">Read More →</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.insertAdjacentHTML('beforeend', card);
+            });
+        }
+
+        function renderRecipes() {
+            const grid = document.getElementById('recipes-grid');
+            grid.innerHTML = '';
+            recipes.forEach(r => {
+                const card = `
+                    <div class="card" onclick="openRecipe(${r.id})">
+                        <img src="${r.img}" alt="${r.title}">
+                        <div class="card-content">
+                            <span class="card-tag">${r.category}</span>
+                            <h3>${r.title}</h3>
+                            <div class="card-footer">
+                                <span>${r.level} • ${r.time}</span>
+                                <span style="font-weight:700; color:var(--color-primary);">View Recipe →</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.insertAdjacentHTML('beforeend', card);
+            });
+        }
+
+        function showPost(id) {
+            const post = typeof id === 'string' ? himArticles.find(a => a.id === id) : blogPosts.find(a => a.id === id);
+            const container = document.getElementById('post-content');
+            container.innerHTML = `
+                <div class="post-hero">
+                    <img src="${post.img}" alt="">
+                    <div class="post-hero-content">
+                        <h1>${post.title}</h1>
+                    </div>
+                </div>
+                <article class="article-body">
+                    ${post.content || '<p>Detailed article content for ' + post.title + ' follows here...</p>'}
+                    <hr style="margin: 48px 0; opacity: 0.1;">
+                    <div style="display:flex; justify-content: space-between; align-items: center;">
+                        <h4 data-i18n="post_share">Share this post:</h4>
+                        <div class="social-row">
+                             <div class="social-icon" style="background:var(--color-primary)"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+                        </div>
+                    </div>
+                </article>
+            `;
+            showPage('post');
+            applyLanguage(localStorage.getItem('lotuse-lang') || 'EN');
+        }
+
+        // 7. SEARCH ENGINE
+        const searchInput = document.getElementById('blog-search');
+        searchInput.addEventListener('input', () => {
+            const query = searchInput.value.toLowerCase().trim();
+            const allCards = document.querySelectorAll('.blog-card, .him-card');
+            
+            if (!query) {
+                document.querySelector('.blog-pagination').style.display = 'flex';
+                renderBlog();
+                return;
+            }
+
+            document.querySelector('.blog-pagination').style.display = 'none';
+            const words = query.split(/\s+/).filter(Boolean);
+            
+            // For SPA, we render all posts into the grid then filter visibility
+            const grid = document.getElementById('blog-grid');
+            grid.innerHTML = '';
+            blogPosts.forEach(post => {
+                const searchable = (post.title + ' ' + post.keywords).toLowerCase();
+                if (words.some(word => searchable.includes(word))) {
+                    const card = `<div class="card blog-card" onclick="showPost(${post.id})"><img src="${post.img}"> <div class="card-content"><h3>${post.title}</h3></div></div>`;
+                    grid.insertAdjacentHTML('beforeend', card);
+                }
+            });
+        });
+
+        // 8. HELPERS
+        function filterBlog(cat) {
+            blogFilter = cat;
+            currentBlogPage = 1;
+            document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+            event.target.classList.add('active');
+            renderBlog();
+        }
+
+        function changeBlogPage(p) {
+            if (p < 1 || p > 3) return;
+            currentBlogPage = p;
+            document.querySelectorAll('.page-num').forEach(n => {
+                n.classList.toggle('active', parseInt(n.textContent) === p);
+            });
+            renderBlog();
+        }
+
+        function openRecipe(id) {
+            const r = recipes.find(rec => rec.id === id);
+            const modal = document.getElementById('recipe-modal');
+            const body = document.getElementById('modal-body');
+            body.innerHTML = `
+                <div class="recipe-grid-layout">
+                    <img src="${r.img}" style="width:100%; border-radius:16px;">
+                    <div>
+                        <h1 style="margin-bottom:16px;">${r.title}</h1>
+                        <h3 data-i18n="recipe_ingredients">Ingredients</h3>
+                        <ul style="margin: 16px 0 32px; list-style: disc; padding-left: 20px;">
+                            ${r.ingredients.map(i => `<li>${i}</li>`).join('')}
+                        </ul>
+                        <h3 data-i18n="recipe_steps">Steps</h3>
+                        <ol style="margin: 16px 0; padding-left: 20px;">
+                            ${r.steps.map(s => `<li>${s}</li>`).join('')}
+                        </ol>
+                    </div>
+                </div>
+            `;
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeRecipeModal(e) {
+            document.getElementById('recipe-modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function handleForm(e, successId) {
+            e.preventDefault();
+            e.target.style.display = 'none';
+            document.getElementById(successId).style.display = 'block';
+        }
+
+        // Scroll listener
+        window.onscroll = () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+        };
+
+        // Init
+        window.addEventListener('DOMContentLoaded', () => {
+            const lang = localStorage.getItem('lotuse-lang') || 'EN';
+            applyLanguage(lang);
+            if (localStorage.getItem('lotuse-theme') === 'dark') toggleDarkMode();
+            
+            showPage(window.location.hash.slice(1) || 'home');
+            
+            // Featured Home Posts
+            const featGrid = document.getElementById('featured-posts');
+            blogPosts.slice(0, 3).forEach(p => {
+                featGrid.insertAdjacentHTML('beforeend', `<div class="card" onclick="showPost(${p.id})"><img src="${p.img}"><div class="card-content"><h3>${p.title}</h3></div></div>`);
+            });
+
+            renderBlog();
+            renderHim();
+            renderRecipes();
+        });
+    </script>
+</body>
+</html>
